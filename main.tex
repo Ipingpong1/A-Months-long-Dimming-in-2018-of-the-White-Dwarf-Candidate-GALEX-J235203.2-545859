@@ -1,0 +1,77 @@
+%% RNAAS draft v4 (2026-12-06, from v3) -- NOT SUBMITTED. v4: author/affiliation filled; SkyMapper image check done (skymapper_image_check/).
+%% RNAAS draft v3 (2026-12-05) -- NOT SUBMITTED. Written from review_consolidated.md; ATLAS dropped (Matias, 2026-12-05).
+%% Every [VERIFY] must be resolved by the author before submission. paper.tex (v2) is unchanged.
+%% Open [VERIFY] items, by who can close them:
+%%   Matias: selection now described from selection_queries/ (97-step reconstructed post hoc, described in words only); AI disclosure; ADS check of all 13 references.
+%%   Gaia archive (Matias's login): which 5 transits DPAC dropped (vari_epoch_flags), incl. 2019 Nov 23 and the
+%%     2018 Jan 9 acquisition flag; per-CCD agreement (epoch_photometry_ccd) saved to the supplementary data.
+%%   Count of southern candidates with G < 19.5 (for the event-rate sentence).
+\documentclass{aastex701}
+\usepackage{graphicx}
+\begin{document}
+
+\title{A Months-long Dimming in 2018 of the White Dwarf Candidate GALEX J235203.2$-$545859}
+
+\author{Matias Ortiz Diez}
+\email{mo2273@nyu.edu}
+\affiliation{New York University, New York, NY 10003, USA}
+
+\begin{abstract}
+Gaia DR4 per-transit photometry of the white dwarf candidate GALEX J235203.2$-$545859 ($G=18.5$, $d\approx175$~pc) is flat to 1\% from 2014 to 2017. In 2018 the star faded. Gaia measured $0.662\pm0.012$ of the baseline flux on May~6, and SkyMapper measured $0.55\pm0.02$ in $g$ and $r$ on May~13, the deepest sampled point. The flux returned unevenly over about six months, changing by up to 9\% within hours, and Gaia saw further dips of up to 22\% in 2019. The fade was grey ($\Delta(g-r)=-0.01\pm0.04$~mag). Comparison stars are constant in both surveys. Spectroscopy has not yet confirmed the atmospheric type.
+\end{abstract}
+
+\section{Introduction}
+Deep, irregular dimming events lasting weeks to years are seen in a few white dwarfs and are attributed to circumstellar debris \citep{Guidry2021,vanRoestel2026}. The six single events of \citet{vanRoestel2026} reach depths of 25--100\% and mostly redden. SBSS~1232+563 faded by over 40\% for eight months, with minute- to hour-long dips and earlier archival dips, and stayed mostly grey \citep{Hermes2025}. Gaia DR4 \citep{Gaia2016,GaiaDR4} gives per-transit photometry from 2014 July to 2020 January, including the southern sky beyond the reach of ZTF. I report the clearest event from a search of southern white dwarfs in DR4.
+
+\section{Target, selection and data}
+The star (Gaia DR4 6497287883844626688) has DR4 $G=18.516$, $G_{\rm BP}-G_{\rm RP}=0.11$ and parallax $5.713\pm0.088$~mas ($M_G\approx12.3$, on the white dwarf sequence), RUWE 0.97 and clean image-shape indicators. It is a high-probability white dwarf \citep{GentileFusillo2021}, and its XP spectrum is classified DZ \citep{Vincent2024} or DB \citep{GarciaZamora2025}. The nearest Gaia sources are $G=13.4$ at $21''$ and $G=20.9$ at $25''$.
+
+I selected the 200{,}455 DR4 sources at Dec $<-30^\circ$ with $G<20$, $\varpi/\sigma_\varpi>3$, $G_{\rm BP}-G_{\rm RP}<1.5$ and $M_G>4(G_{\rm BP}-G_{\rm RP})+9.5$. Of the 114{,}090 of these with DR4 variability statistics, 5{,}606 have $G$ skewness $>1$, a transit more than $10\sigma$ from the median and a faint-side amplitude $>0.1$~mag. I set these thresholds so that four known northern debris-transit white dwarfs pass them. I inspected the light curves of the 97 at $|b|>15^\circ$, away from the Magellanic Clouds, with $\varpi/\sigma_\varpi>5$ and on the white dwarf sequence, and this star showed the clearest coherent event. The queries are in the supplementary data.
+
+I normalise all 121 DR4 $G$ transits to the median of the 75 before 2018.0. DPAC's variability processing did not use the 2018 April~14 and 2019 November~23 transits [VERIFY]. The median flux of 12 constant stars within $4.3'$ varies by 0.5\% rms, and by under 1.3\% at the dimmed transits. SkyMapper DR4 \citep{Onken2024} $g$, $r$ and $i$ PSF magnitudes are recalibrated per image against 5--16 field stars. I exclude 3 of 44 points with flags $\ge4$ or errors $\ge0.08$~mag, including a 2017 $g$ point with flags 24 (truncated by the image edge, aperture incomplete). All 2018 May points have flags 0. The 2017 baseline images have the same $2.5$--$4.9''$ seeing as those of 2018.
+
+\section{Results}
+The pre-2018 transits are flat (robust scatter 1.0\%, $\chi^2=78$ for 74 degrees of freedom), and none is below 0.97. The fade began after 2018 January~9 ($0.975\pm0.011$, a transit with a non-standard flag [VERIFY]), or conservatively after 2017 November~18. The unused April~14 transit reads $1.07\pm0.06$. SkyMapper found 0.68--0.74 of normal on May~4, Gaia $0.662\pm0.012$ on May~6, and SkyMapper $0.550\pm0.019$ in $g$ and $0.547\pm0.026$ in $r$ on May~13. Gaia has no data from May~6 to June~9, so the true minimum is unknown.
+
+The return was uneven (Figure~\ref{fig:lc}): 0.86 on June~9, 0.83--0.92 on July~22 with a 9\% drop within four hours, 0.90--0.92 on August~9, 0.94--0.98 in October and 0.98--0.99 on November~29.
+
+Gaia alone saw dips in 2019: 0.93--0.96 on March~4--14, 0.78 on April~25, and on May~20 $0.845\pm0.010$, then $0.951\pm0.005$ 106~minutes later. All CCDs of each transit agree [VERIFY]. From June to October the flux averaged $0.972\pm0.003$, against $0.999\pm0.002$ for the comparison stars, and on December~22 it was 0.98--1.00.
+
+The fade is grey. SkyMapper took $r$ then $g$, 8--26~minutes apart, on three nights. Relative to the baseline, $\Delta(g-r)=-0.07\pm0.06$, $-0.01\pm0.06$ and $+0.06\pm0.07$~mag on May~4, 13 and 19, with a mean of $-0.01\pm0.04$~mag including the baseline zero points. Foreground dust with $R_V=3.1$ would give $\Delta(g-r)=0.305A_r$ \citep{Wolf2018}, or $+0.13$ to $+0.20$~mag, which is rejected at about $4\sigma$.
+
+\section{Discussion}
+Instrumental causes are excluded for 2018 May. Gaia and SkyMapper agree within 2\% on May~4--6, the comparison stars in both surveys are constant, and in the May~13 SkyMapper images the target lies at its Gaia position, clear of the $G=13.4$ neighbour at $21''$. A periodic eclipsing binary cannot follow a flat 75-transit baseline with 22 of 46 transits below 0.95. The position on the cooling sequence disfavours, but does not exclude, an accreting binary, and hour-scale changes exclude an interstellar cloud. An unresolved companion or its disc is not excluded. Circumstellar debris fits the depth, duration, fast structure and grey colour, which resembles SBSS~1232+563 \citep{Hermes2025} more than most events of \citet{vanRoestel2026}. Their rate of about $8\times10^{-5}$ per white dwarf per year predicts of order ten such events in southern DR4 data [VERIFY], so more should follow. Spectroscopy and time-series photometry are the next steps.
+
+\begin{figure}[ht!]
+\plotone{figure1_v3.pdf}
+\caption{Top: Gaia DR4 $G$ per-transit flux (black; open: not used by DPAC) and SkyMapper DR4 $g$, $r$, $i$ (coloured; faint: excluded), normalised to pre-2018 medians. Shading marks the DR4 span. Middle: 2018.2--2020.0, with a 2018 May inset. Bottom: median of 12 Gaia comparison stars. Made with Matplotlib \citep{Hunter2007} by Claude (Anthropic) under the author's direction. Data are in the supplementary files.\label{fig:lc}}
+\end{figure}
+
+\begin{acknowledgments}
+This work has made use of data from the European Space Agency (ESA) mission \textit{Gaia} (\url{https://www.cosmos.esa.int/gaia}), processed by the \textit{Gaia} Data Processing and Analysis Consortium (DPAC, \url{https://www.cosmos.esa.int/web/gaia/dpac/consortium}). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the \textit{Gaia} Multilateral Agreement.
+
+The national facility capability for SkyMapper has been funded through ARC LIEF grant LE130100104 from the Australian Research Council, awarded to the University of Sydney, the Australian National University, Swinburne University of Technology, the University of Queensland, the University of Western Australia, the University of Melbourne, Curtin University of Technology, Monash University and the Australian Astronomical Observatory. SkyMapper is owned and operated by The Australian National University's Research School of Astronomy and Astrophysics. The survey data were processed and provided by the SkyMapper Team at ANU. The SkyMapper node of the All-Sky Virtual Observatory (ASVO) is hosted at the National Computational Infrastructure (NCI). Development and support of the SkyMapper node of the ASVO has been funded in part by Astronomy Australia Limited (AAL) and the Australian Government through the Commonwealth's Education Investment Fund (EIF) and National Collaborative Research Infrastructure Strategy (NCRIS), particularly the National eResearch Collaboration Tools and Resources (NeCTAR) and the Australian National Data Service Projects (ANDS).
+\end{acknowledgments}
+
+\section*{AI disclosure}
+I used Claude (Anthropic; Opus and Fable models [VERIFY: exact versions]) as a research assistant under my direction. Claude proposed the search thresholds and screening cuts, ran the archive queries, analysed the photometry, made the figure and drafted the text, and wrote critical reviews that I used to revise it. [VERIFY: who inspected the final light curves and chose this star.] I [VERIFY: re-ran the queries and scripts on my own downloads and reproduced every number and the figure], checked every reference in ADS, and edited the text, and I take full responsibility for its content.
+
+\facilities{Gaia, SkyMapper}
+\software{Astropy \citep{Astropy2022}, Matplotlib \citep{Hunter2007}, NumPy \citep{Harris2020}}
+
+\begin{thebibliography}{}
+\bibitem[Astropy Collaboration et al.(2022)]{Astropy2022} Astropy Collaboration, et al. 2022, ApJ, 935, 167
+\bibitem[Gaia Collaboration et al.(2016)]{Gaia2016} Gaia Collaboration, Prusti, T., et al. 2016, A\&A, 595, A1
+\bibitem[Gaia Collaboration et al.(2026)]{GaiaDR4} Gaia Collaboration, Brown, A.~G.~A., et al. 2026, A\&A, in press, arXiv:2612.06191 [VERIFY]
+\bibitem[Garc\'ia-Zamora et al.(2025)]{GarciaZamora2025} Garc\'ia-Zamora, E.~M., et al. 2025, A\&A, 699, A3
+\bibitem[Gentile Fusillo et al.(2021)]{GentileFusillo2021} Gentile Fusillo, N.~P., et al. 2021, MNRAS, 508, 3877
+\bibitem[Guidry et al.(2021)]{Guidry2021} Guidry, J.~A., et al. 2021, ApJ, 912, 125
+\bibitem[Harris et al.(2020)]{Harris2020} Harris, C.~R., et al. 2020, Nature, 585, 357
+\bibitem[Hermes et al.(2025)]{Hermes2025} Hermes, J.~J., et al. 2025, ApJ, 980, 56
+\bibitem[Hunter(2007)]{Hunter2007} Hunter, J.~D. 2007, CSE, 9, 90
+\bibitem[Onken et al.(2024)]{Onken2024} Onken, C.~A., et al. 2024, PASA, 41, e061; doi:10.25914/5M47-S621
+\bibitem[van Roestel et al.(2026)]{vanRoestel2026} van Roestel, J., et al. 2026, arXiv:2609.08923 [VERIFY journal]
+\bibitem[Vincent et al.(2024)]{Vincent2024} Vincent, O., et al. 2024, A\&A, 682, A5
+\bibitem[Wolf et al.(2018)]{Wolf2018} Wolf, C., et al. 2018, PASA, 35, e010
+\end{thebibliography}
+\end{document}

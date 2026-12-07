@@ -1,0 +1,13 @@
+.DS_Store
+rebuilt/
+__pycache__/
+# working files in the author's local folder that are not part of the release
+.readsearcher/
+output/
+tmp/
+release/
+overleaf_*.zip
+*.aux
+*.log
+*.synctex.gz
+_to_delete/

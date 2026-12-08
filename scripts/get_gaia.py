@@ -1,11 +1,10 @@
 """Download the Gaia DR4 products behind data/ from scratch and compare them with the saved copies.
 
-STATUS: UNTESTED end to end. Written after the fact from the selection criteria recorded
-in the data file headers; the Gaia archive is not reachable from the machines it was
-written on. The data-server request format below (DATA_STRUCTURE=DATAMODEL_STANDARD; the
-older INDIVIDUAL is rejected for DR4) was checked in a browser on 2026-12-07 and returned
-the three target products whose SHA-256 sums are listed in data/gaia_ccd_flags.txt.
-Run it, check the comparison it prints, and fix it before relying on it.
+STATUS: run end to end on 2026-12-08 (macOS, Python 3.14, astroquery 0.4.12). It selected
+the same 12 comparison stars, re-downloaded the three target products with the SHA-256
+sums listed in data/gaia_ccd_flags.txt, and rebuilt gaia_lc.txt and gaia_comp_ensemble.txt
+to within the rounding of the saved files (times 0.0005 d, fluxes 0.01%). It was written
+after the fact from the method recorded in the data file headers, not the original code.
 
 Usage:  python3 scripts/get_gaia.py <out_dir> [<saved data dir, default: data>]
 Needs:  pip install astroquery astropy numpy
@@ -17,7 +16,7 @@ Writes to <out_dir>:
                                         EPOCH_FLAGS_VARI VOTables as served (Gaia licence, CC BY-NC 3.0 IGO),
                                         with their SHA-256 printed for comparison with data/gaia_ccd_flags.txt
 """
-import sys, os, io, hashlib, urllib.request
+import sys, os, io, time, hashlib, urllib.request, urllib.error
 import numpy as np
 from astropy.io.votable import parse_single_table
 from astroquery.gaia import Gaia
@@ -39,8 +38,16 @@ URL = ('https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE={rt}&ID={sid}'
 
 def fetch(rt, sid, keep=False):
     """Return one DR4 DataLink product for one source as an astropy Table (takes ~30 s per call)."""
-    with urllib.request.urlopen(URL.format(rt=rt, sid=sid), timeout=600) as r:
-        raw = r.read()
+    for attempt in range(5):   # the data server sometimes resets the connection; retry with backoff
+        try:
+            with urllib.request.urlopen(URL.format(rt=rt, sid=sid), timeout=600) as r:
+                raw = r.read()
+            break
+        except (ConnectionError, TimeoutError, urllib.error.URLError) as e:
+            if attempt == 4:
+                raise
+            print(f'  {rt} {sid}: {e!r}, retrying in {30 * (attempt + 1)} s')
+            time.sleep(30 * (attempt + 1))
     if keep:
         fn = f'{out}/raw/{rt}_{sid}.xml'
         open(fn, 'wb').write(raw)

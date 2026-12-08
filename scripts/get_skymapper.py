@@ -1,9 +1,10 @@
 """Download the SkyMapper DR4 photometry in data/skymapper_lc.txt from scratch and recalibrate it.
 
-STATUS: UNTESTED. This script was written after the fact from the method recorded in
-the header of data/skymapper_lc.txt. It has not yet been run against the SkyMapper
-archive, and the definition of the per-image offset below is a reconstruction.
-Run it, check the comparison it prints, and fix it before relying on it.
+STATUS: approximate. Run end to end on 2026-12-08 (macOS, Python 3.14, pyvo 1.10). It
+matched all 55 saved rows, but the per-image offset below is a reconstruction of the
+method recorded in the header of data/skymapper_lc.txt, not the original code: g, r and i
+agree to within 0.008 mag (33 of 44 rows exactly), v to within 0.031 mag. The saved
+data/skymapper_lc.txt, from which the numbers in the note were computed, is the reference.
 
 Usage:  python3 scripts/get_skymapper.py <out_dir> [<saved data dir, default: data>]
 Needs:  pip install pyvo astropy numpy
@@ -31,14 +32,20 @@ if len(m) != 1:
     raise SystemExit(f'expected one master object within 3", found {len(m)}')
 tid = int(m['object_id'][0])
 
-# all detections of every master object within 4.2', with image metadata
-q = f"""SELECT p.object_id, p.image_id, p.filter, p.mag_psf, p.e_mag_psf, p.flags,
-       i.date, i.image_type, i.fwhm_mean, ms.g_psf
-FROM dr4.photometry AS p
-JOIN dr4.images AS i ON p.image_id = i.image_id
-JOIN dr4.master AS ms ON p.object_id = ms.object_id
-WHERE 1 = CONTAINS(POINT('ICRS', ms.raj2000, ms.dej2000), CIRCLE('ICRS', {RA}, {DEC}, {4.2/60}))"""
-P = tap.run_async(q).to_table()
+# all detections of every master object within 4.2', with image metadata.
+# Done in two steps: the single cone-plus-join query times out on the sync endpoint, and
+# run_async fails because pyvo cannot parse the UWS destruction time this service returns.
+from astropy.table import vstack, join
+ms = tap.run_sync(f"""SELECT object_id, g_psf FROM dr4.master
+WHERE 1 = CONTAINS(POINT('ICRS', raj2000, dej2000), CIRCLE('ICRS', {RA}, {DEC}, {4.2/60}))""", maxrec=100000).to_table()
+ids = [int(x) for x in ms['object_id']]
+parts = []
+for i in range(0, len(ids), 50):
+    parts.append(tap.run_sync(f"""SELECT p.object_id, p.image_id, p.filter, p.mag_psf, p.e_mag_psf, p.flags,
+       i.date, i.image_type, i.fwhm_mean
+FROM dr4.photometry AS p JOIN dr4.images AS i ON p.image_id = i.image_id
+WHERE p.object_id IN ({','.join(map(str, ids[i:i+50]))})""", maxrec=1000000).to_table())
+P = join(vstack(parts), ms, keys='object_id')
 print(f'{len(P)} detections of {len(set(P["object_id"]))} objects')
 
 oid = np.asarray(P['object_id']); img = np.asarray(P['image_id']); flt = np.asarray(P['filter']).astype(str)

@@ -2,7 +2,8 @@
 Changes from make_figure.py: u and v dropped, comparison panel on the same x-range as the top panel,
 y-range unclipped, legend moved, and an inset showing the 2018 May SkyMapper g/r epochs with Gaia."""
 import sys, numpy as np, matplotlib
-matplotlib.use('Agg'); import matplotlib.pyplot as plt
+matplotlib.use('Agg'); matplotlib.rcParams['font.family'] = ['Inter', 'DejaVu Sans']  # the published figure uses Inter (SIL OFL); without it, text falls back to DejaVu Sans
+import matplotlib.pyplot as plt
 from astropy.time import Time
 d=sys.argv[1]; out=sys.argv[2]
 A=np.loadtxt(d+'/gaia_lc.txt'); t=A[:,0]; g=A[:,2]; ge=A[:,3]

@@ -1,6 +1,6 @@
 """Recompute the numbers quoted in the note (main.tex, v5) from the files in data/.
 
-Usage: python3 analysis/numbers.py data
+Usage: python3 analysis/check_numbers.py data
 
 Each check prints the value computed here, the value as written in main.tex in
 [brackets], and OK or MISMATCH (the computed value rounded to the precision written

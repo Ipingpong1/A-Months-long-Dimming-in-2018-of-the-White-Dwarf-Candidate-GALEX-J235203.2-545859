@@ -6,6 +6,8 @@ Target: Gaia DR4 6497287883844626688 = GALEX J235203.2-545859, RA 358.0137, Dec 
 
 **Status: pre-submission version (manuscript v5).** Numbers may still change before publication.
 
+Archived on Zenodo: [doi:10.5281/zenodo.24958492](https://doi.org/10.5281/zenodo.24958492).
+
 ## Contents
 
 | path | what it is |

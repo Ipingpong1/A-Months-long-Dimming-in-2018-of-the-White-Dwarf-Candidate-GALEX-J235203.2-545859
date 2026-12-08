@@ -6,6 +6,12 @@ authors:
     given-names: "Matias"
     affiliation: "New York University"
 type: dataset
+doi: "10.5281/zenodo.24958492"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24958492"
+    description: "Zenodo archive of this release"
+repository-artifact: "https://doi.org/10.5281/zenodo.24958492"
 license:
   - CC-BY-4.0
   - MIT

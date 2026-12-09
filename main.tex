@@ -1,55 +1,59 @@
 %TC:ignore
 \documentclass{aastex702}
 \usepackage{graphicx}
-\hypersetup{pdftitle={A Months-long Dimming of GALEX J235203.2-545859 in 2018},pdfauthor={Matias Ortiz Diez}}
+\hypersetup{pdftitle={A Months-long Dimming of the White Dwarf Candidate GALEX J235203.2-545859 in 2018},pdfauthor={Matias Ortiz Diez}}
 %TC:endignore
 \begin{document}
 \title{A Months-long Dimming of the White Dwarf Candidate GALEX J235203.2$-$545859 in 2018}
 
-\author{Matias Ortiz Diez}
+\author[orcid=0009-0004-1694-5532,gname=Matias,sname='Ortiz Diez']{Matias Ortiz Diez}
 \affiliation{New York University, New York, NY, USA}
 \email{mo2273@nyu.edu}
 
 \begin{abstract}
-I report a months-long dimming of the white dwarf candidate GALEX J235203.2$-$545859 in archival Gaia and SkyMapper photometry. The 75 Gaia transits before 2018 have a robust scatter of 1.0\%. Gaia measured $0.662\pm0.012$ of the baseline flux on 2018 May~6; SkyMapper measured approximately 0.55 in both $g$ and $r$ on May~13. Gaia measurements approached the baseline by November, with additional dips in 2019. Near the minimum, the mean change in $g-r$ was $-0.01\pm0.04$~mag, consistent with no color change. The observations resemble obscuration events attributed to circumstellar debris around other white dwarfs. Spectroscopy and further photometric monitoring are needed to establish the atmospheric type and test this interpretation.
+I report a deep 2018 dimming event in the southern white dwarf candidate GALEX J235203.2$-$545859, identified in Gaia DR4 epoch photometry and independently confirmed in archival SkyMapper observations. The 75 Gaia transits before 2018 have a robust scatter of 1.0\%. On 2018 May~6 Gaia measured $0.662\pm0.012$ of the baseline flux; on May~13 SkyMapper measured approximately 0.55 in both $g$ and $r$. Gaia measurements approached the baseline by November, with additional dips in 2019. Near the minimum, the mean change in $g-r$ was $-0.01\pm0.04$~mag, consistent with no color change. The observations resemble obscuration events attributed to circumstellar debris around other white dwarfs. Spectroscopy and further photometric monitoring are needed to establish the atmospheric type and test this interpretation.
 \end{abstract}
 
-\section*{Context and target}
-Several white dwarfs show deep, irregular dimming attributed to circumstellar debris. SBSS~1232+563 faded by more than 40\% for about eight months with little color change \citep{Hermes2025}; \citet{vanRoestel2026} report six additional systems with long dimming events. I identify a southern candidate using the 2014 July--2020 January epoch photometry in Gaia DR4 \citep{Gaia2016,GaiaDR4}.
+\keywords{\uat{White dwarf stars}{1799} --- \uat{Debris disks}{363} --- \uat{Variable stars}{1761}}
 
-The source, Gaia DR4 6497287883844626688, has $G=18.516$, $G_{\rm BP}-G_{\rm RP}=0.11$, and $\varpi=5.713\pm0.088$~mas. Its distance is approximately 175~pc and $M_G=12.30$, on the white dwarf cooling sequence. Its catalog white dwarf probability is 0.996 \citep{GentileFusillo2021}. Automated classifications of its Gaia XP spectrum disagree: DZ \citep{Vincent2024} and DB \citep{GarciaZamora2025}. These classifications do not establish its atmospheric composition.
+\section*{Context and target}
+Several white dwarfs show deep, irregular dimming attributed to circumstellar debris. SBSS~1232+563 faded by more than 40\% for about eight months with little color change \citep{Hermes2025}; \citet{vanRoestel2026} report six additional systems with long dimming events. I independently identified a southern candidate in the 2014 July--2020 January Gaia DR4 epoch photometry \citep{Gaia2016,GaiaDR4}; while this Note was in preparation, \citet{Devine2026} also flagged the source as a Gaia DR4 dipper candidate. Here I combine the Gaia DR4 light curve with archival SkyMapper DR4 photometry, which independently confirms the 2018 event, samples a deeper minimum, and constrains its optical color, alongside instrumental checks of both datasets.
+
+GALEX J235203.2$-$545859 (Gaia DR4 6497287883844626688; $\alpha=358.0135^\circ$, $\delta=-54.9835^\circ$, ICRS) has $G=18.516$, $G_{\rm BP}-G_{\rm RP}=0.11$, and $\varpi=5.713\pm0.088$~mas. Its distance is approximately 175~pc and $M_G=12.30$, on the white dwarf cooling sequence. Its catalog white dwarf probability is 0.996 \citep{GentileFusillo2021}. Automated classifications of its Gaia DR3 XP spectrum disagree: DZ \citep{Vincent2024} and DB \citep{GarciaZamora2025}. Public data do not yet establish its atmospheric composition.
 
 \section*{Data and measurements}
-I found the source in an exploratory search of southern Gaia white dwarf candidates with positively skewed magnitude distributions and large faint excursions. The search screened 97 candidates. The selection was not designed to measure an occurrence rate, and its completeness is unknown.
-
 I normalize 121 Gaia $G$ transits by the median of the 75 before 2018.0. Their robust scatter is 1.0\%; a weighted constant-flux fit gives $\chi^2=76.0$ for 74 degrees of freedom. The median relative flux of 12 nearby comparison stars has 0.5\% rms scatter. Figure~\ref{fig:lc} shows all transits, including five event transits that DPAC's variability processing excluded.
 
-SkyMapper DR4 \citep{Onken2024} PSF magnitudes are recalibrated using the median offsets of field stars in each image. I retain $gri$ measurements with flags $<4$ and magnitude errors $<0.08$~mag, and normalize each band to its median before MJD~58200. For $g$ and $r$, I add empirical scatter terms of 0.025 and 0.026~mag in quadrature, estimated from baseline scatter after subtracting the median formal error in quadrature. Baseline-median uncertainties are approximately 0.010 and 0.012~mag; their shared contribution is retained when combining colors. This error model assumes independent residuals between images. May measurements have zero source flags but are classed as bad-seeing images; their 3.2--4.7~arcsec seeing overlaps the 2017 range (2.5--4.9~arcsec).
+SkyMapper DR4 \citep{Onken2024} PSF magnitudes are recalibrated using the median offsets of field stars in each image. I retain $gri$ measurements with flags $<4$ and magnitude errors $<0.08$~mag, and normalize each band to its median before MJD~58200. For $g$ and $r$, I add empirical scatter terms of 0.025 and 0.026~mag in quadrature, estimated from baseline scatter after subtracting the median formal error in quadrature. Baseline-median uncertainties are approximately 0.010 and 0.012~mag; their shared contribution is retained when combining colors. This error model assumes independent residuals between images. The 2018 May measurements have zero source flags but are classed as bad-seeing images; their 3.2--4.7~arcsec seeing overlaps the 2017 range (2.5--4.9~arcsec).
+
+The source was found in an exploratory search of 97 southern Gaia white dwarf candidates with positively skewed magnitude distributions and large faint excursions.
 
 \section*{The dimming event}
-The sampled Gaia flux was near baseline in 2017 November. SkyMapper measured 0.68--0.74 of baseline on 2018 May~4, and Gaia measured $0.662\pm0.012$ on May~6. The faintest sampled measurements are SkyMapper relative fluxes of $0.550\pm0.018$ in $g$ and $0.547\pm0.024$ in $r$ on May~13: approximately 45\% below baseline. Sparse sampling leaves the onset, true minimum, and any intervening structure uncertain.
+The sampled Gaia flux remained near baseline through 2018 January ($0.975\pm0.011$ on January~9), and a noisy transit on April~14 ($1.07\pm0.06$) was consistent with baseline. SkyMapper measured 0.68--0.74 of baseline on 2018 May~4, and Gaia measured $0.662\pm0.012$ on May~6. The faintest sampled measurements are SkyMapper relative fluxes of $0.550\pm0.018$ in $g$ and $0.547\pm0.024$ in $r$ on May~13: approximately 45\% below baseline. Sparse sampling leaves the onset, true minimum, and any intervening structure uncertain.
 
-Gaia measured 0.86 on June~9, 0.83--0.92 on July~22, 0.90--0.92 on August~9, and 0.98--0.99 on November~29. On July~22 the flux decreased by 0.087 of baseline over 4.22~hr. The sampled recovery spans roughly six months; continuous obscuration is not established.
+Gaia measured 0.86 on June~9, 0.83--0.92 on July~22, 0.90--0.92 on August~9, and 0.98--0.99 on November~29. On July~22 the flux decreased by 0.087 of baseline over 4.22~hr. The sampled recovery spans roughly six months, but sparse sampling prevents establishing continuous obscuration.
 
 Further Gaia dips occurred in 2019, including a relative flux of 0.78 on April~25. On May~20 the flux rose from $0.845\pm0.010$ to $0.951\pm0.005$ in 107~minutes. These later events lack simultaneous SkyMapper confirmation.
 
-On three nights in 2018 May, SkyMapper $g$ and $r$ measurements separated by 8--26~minutes give a mean $\Delta(g-r)=-0.01\pm0.04$~mag relative to baseline. This is consistent with approximately gray dimming; the non-simultaneous measurements and possible rapid variability limit the color constraint.
+On three nights in 2018 May, SkyMapper $g$ and $r$ measurements separated by 8--26~minutes give a mean $\Delta(g-r)=-0.01\pm0.04$~mag relative to baseline. This is consistent with approximately gray dimming, although the non-simultaneous measurements and possible short-timescale variability limit the color constraint.
 
 \section*{Interpretation}
-The independent surveys support a real dimming event in 2018. The Gaia comparison ensemble remains stable, and the individual CCD fluxes within each dimmed Gaia transit agree as well as at baseline. Aperture measurements of the single May~13 SkyMapper images, relative to the $G=13.4$ neighbor $21''$ away, recover the deficit with two aperture sizes, and the target lies at its Gaia position. These checks disfavor a common calibration error or simple blending, although they cannot exclude every instrumental effect.
+The independent surveys support a real dimming event in 2018. The Gaia comparison ensemble remains stable, and the individual CCD fluxes within each dimmed Gaia transit agree as well as at baseline. Aperture measurements of the individual May~13 SkyMapper $g$ and $r$ images, relative to the $G=13.4$ neighbor $21''$ away, recover the deficit with two aperture sizes, and the target lies at its Gaia position. These checks disfavor a common calibration error or simple blending, although they cannot exclude every instrumental effect.
 
-The depth, duration, and short-term structure resemble known debris-associated events, particularly SBSS~1232+563. Gray dimming is compatible with circumstellar obscuration but does not establish dust properties or geometry. The sparse cadence does not exclude an eclipsing or interacting binary or an unresolved companion with a disk. Spectroscopy can test the white dwarf classification and search for metal pollution; time-series photometry can test for repeated dips or periodicity. The light curves and analysis scripts accompany this Note and are archived on Zenodo (\href{https://doi.org/10.5281/zenodo.24958492}{doi:10.5281/zenodo.24958492}).
+The depth, duration, and short-term structure resemble known debris-associated events, particularly SBSS~1232+563. Gray dimming is compatible with circumstellar obscuration but does not establish dust properties or geometry. The sparse cadence does not exclude an eclipsing or interacting binary or an unresolved companion with a disk. Spectroscopy can test the white dwarf classification and search for metal pollution; time-series photometry can test for repeated dips or periodicity. The light curves and analysis scripts are archived on Zenodo (\href{https://doi.org/10.5281/zenodo.24958492}{doi:10.5281/zenodo.24958492}).
 
 \begin{acknowledgments}
 This work has made use of data from the European Space Agency (ESA) mission \textit{Gaia} (\url{https://www.cosmos.esa.int/gaia}), processed by the \textit{Gaia} Data Processing and Analysis Consortium (DPAC, \url{https://www.cosmos.esa.int/web/gaia/dpac/consortium}). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the \textit{Gaia} Multilateral Agreement.
 
 The national facility capability for SkyMapper has been funded through ARC LIEF grant LE130100104 from the Australian Research Council, awarded to the University of Sydney, the Australian National University, Swinburne University of Technology, the University of Queensland, the University of Western Australia, the University of Melbourne, Curtin University of Technology, Monash University and the Australian Astronomical Observatory. SkyMapper is owned and operated by The Australian National University's Research School of Astronomy and Astrophysics. The survey data were processed and provided by the SkyMapper Team at ANU. The SkyMapper node of the All-Sky Virtual Observatory (ASVO) is hosted at the National Computational Infrastructure (NCI). Development and support of the SkyMapper node of the ASVO has been funded in part by Astronomy Australia Limited (AAL) and the Australian Government through the Commonwealth's Education Investment Fund (EIF) and National Collaborative Research Infrastructure Strategy (NCRIS), particularly the National eResearch Collaboration Tools and Resources (NeCTAR) and the Australian National Data Service Projects (ANDS).
 
-SkyMapper DR4 data: \href{https://doi.org/10.25914/5M47-S621}{doi:10.25914/5M47-S621}. Software: Astropy \citep{Astropy2022}, NumPy \citep{Harris2020}, and Matplotlib \citep{Hunter2007}. Claude (Anthropic; Fable 5.2) and ChatGPT (OpenAI; Astra 6.2) assisted in the data analysis and preparation of the manuscript. I retain full responsibility for the submitted work.
+SkyMapper DR4 data: \href{https://doi.org/10.25914/5M47-S621}{doi:10.25914/5M47-S621}. Software: Astropy \citep{Astropy2022}, NumPy \citep{Harris2020}, and Matplotlib \citep{Hunter2007}. Claude (Anthropic; Fable 5.2), ChatGPT (OpenAI; GPT-6.2 Astra), and Gemini (Google; Neon) assisted in the data analysis, code, and preparation of the manuscript. I retain full responsibility for the submitted work.
 \end{acknowledgments}
 
+\newpage
 \begin{thebibliography}{99}
 \bibitem[Astropy Collaboration et al.(2022)]{Astropy2022} Astropy Collaboration, et al. 2022, \href{https://doi.org/10.3847/1538-4357/ac7c74}{ApJ, 935, 167}
+\bibitem[Devine(2026)]{Devine2026} Devine, P.~P. 2026, \href{https://doi.org/10.5281/zenodo.24904920}{Zenodo preprint, doi:10.5281/zenodo.24904920}
 \bibitem[Gaia Collaboration et al.(2016)]{Gaia2016} Gaia Collaboration, Prusti, T., et al. 2016, \href{https://doi.org/10.1051/0004-6361/201629272}{A\&A, 595, A1}
 \bibitem[Gaia Collaboration et al.(2026)]{GaiaDR4} Gaia Collaboration, Brown, A.~G.~A., et al. 2026, \href{https://arxiv.org/abs/2612.06191}{arXiv:2612.06191}
 \bibitem[Garc\'ia-Zamora et al.(2025)]{GarciaZamora2025} Garc\'ia-Zamora, E.~M., et al. 2025, \href{https://doi.org/10.1051/0004-6361/202554414}{A\&A, 699, A3}
@@ -65,7 +69,7 @@ SkyMapper DR4 data: \href{https://doi.org/10.25914/5M47-S621}{doi:10.25914/5M47-
 \begin{figure*}[ht!]
 \centering
 \includegraphics[width=\textwidth]{figure1_v7.pdf}
-\caption{Relative flux of GALEX J235203.2$-$545859. Top: Gaia $G$ and SkyMapper $gri$ over the Gaia DR4 interval, with a 2021 SkyMapper $i$ epoch after the axis break. Open Gaia circles are transits excluded by DPAC's variability processing; faint SkyMapper points fail the stated cuts. Middle: 2018--2019 and a May~2018 inset. Bottom: Gaia comparison ensemble. Error bars show formal per-epoch uncertainties, without shared baseline errors.
+\caption{Relative flux of GALEX J235203.2$-$545859. \textbf{Top:} Gaia $G$ and SkyMapper $gri$ over the Gaia DR4 interval, with a 2021 SkyMapper $i$ epoch near baseline after the axis break. Open Gaia circles are transits excluded by DPAC's variability processing; faint SkyMapper points fail the stated cuts. \textbf{Middle:} 2018--2019 and a May~2018 inset, focusing on the event and its recovery. \textbf{Bottom:} Gaia comparison ensemble. Error bars show formal per-epoch uncertainties (excluding empirical scatter terms and baseline-median errors). Claude (Anthropic; Fable 5.2) assisted with the plotting script for this figure.
 \label{fig:lc}}
 \end{figure*}
 \end{document}

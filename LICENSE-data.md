@@ -19,4 +19,4 @@ Several files contain values taken directly from survey archives. Those values a
 
 ## AASTeX class file
 
-`aastex702.cls` is copyright the American Astronomical Society and is distributed unmodified under the LaTeX Project Public License 1.3c (http://www.latex-project.org/lppl.txt).
+`aastex702.cls` and `orcid-ID.png` are copyright the American Astronomical Society (from the official AASTeX v7.0.2 distribution) and are distributed unmodified under the LaTeX Project Public License 1.3c (http://www.latex-project.org/lppl.txt).

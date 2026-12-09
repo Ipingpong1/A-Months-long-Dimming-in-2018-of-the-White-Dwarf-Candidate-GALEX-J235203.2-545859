@@ -11,3 +11,9 @@ overleaf_*.zip
 *.log
 *.synctex.gz
 _to_delete/
+papers/
+# local build output, release zips and submission working copies
+*.pdf
+!figure1_v7.pdf
+*.zip
+submission_2026-12-09*/

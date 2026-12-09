@@ -1,20 +1,33 @@
-# A months-long dimming in 2018 of the white dwarf candidate GALEX J235203.2-545859
+# A Months-long Dimming of the White Dwarf Candidate GALEX J235203.2-545859 in 2018
 
-Data, code and manuscript for a Research Note of the AAS (in preparation, not yet submitted) by Matias Ortiz Diez (New York University).
+Data, code and manuscript for a Research Note of the AAS by Matias Ortiz Diez (New York University).
 
-Target: Gaia DR4 6497287883844626688 = GALEX J235203.2-545859, RA 358.0137, Dec -54.9834, G = 18.5.
+Target: Gaia DR4 6497287883844626688 = GALEX J235203.2-545859, RA 358.0135, Dec -54.9835 (ICRS, Gaia DR4), G = 18.516.
 
-**Status: pre-submission version (manuscript v5).** Numbers may still change before publication.
+**Status: submitted to RNAAS on 2026 December 9; not yet refereed or published.** `main.tex` is the submitted version.
 
 Archived on Zenodo: [doi:10.5281/zenodo.24958492](https://doi.org/10.5281/zenodo.24958492).
+
+## What the note reports
+
+- In Gaia DR4 epoch photometry (2014 July to 2020 January), the 75 transits before 2018 have a robust scatter of 1.0%. On 2018 May 6 Gaia measured 0.662 +- 0.012 of the baseline flux.
+- Archival SkyMapper DR4 images independently confirm the event and sample a deeper point: about 0.55 of baseline in both g and r on 2018 May 13.
+- The flux approached the baseline by 2018 November, with further dips in 2019.
+- Near the minimum the mean change in g-r is -0.01 +- 0.04 mag, consistent with grey (colourless) dimming.
+- Instrumental checks: the median of 12 nearby comparison stars stays stable at the dimmed transits; the individual Gaia CCD fluxes within each dimmed transit agree as well as at baseline; aperture measurements of the 2018 May 13 SkyMapper images recover the deficit, with the target at its Gaia position.
+- The behaviour resembles obscuration events attributed to circumstellar debris around other white dwarfs (e.g. SBSS 1232+563), but the sparse cadence does not rule out a binary origin. Spectroscopy and new photometry are needed.
+
+## Prior listing of this source
+
+While the note was in preparation, Devine (2026, Zenodo preprint, [doi:10.5281/zenodo.24904920](https://doi.org/10.5281/zenodo.24904920)) independently listed this source as a Gaia DR4 dipper candidate. The note cites it. That listing uses Gaia alone; the SkyMapper confirmation, the colour measurement and the instrumental checks are new in this note.
 
 ## Contents
 
 | path | what it is |
 |---|---|
-| `main.tex` | manuscript, v5 (AASTeX 7, class `aastex702`) |
+| `main.tex` | manuscript (AASTeX 7, class `aastex702`) |
 | `figure1_v7.pdf` | Figure 1, as included by the manuscript |
-| `aastex702.cls` | AASTeX v7.0.2 class file from the AAS, included so the manuscript compiles (LaTeX Project Public License) |
+| `aastex702.cls`, `orcid-ID.png` | AASTeX v7.0.2 class file and ORCID icon from the AAS, included so the manuscript compiles (LaTeX Project Public License) |
 | `figure/make_figure_v7.py` | script that makes Figure 1 from `data/` |
 | `figure/figure1_v7.png` | PNG version of Figure 1 |
 | `data/gaia_lc.txt` | Gaia DR4 per-transit epoch photometry of the target (G, BP, RP fluxes and errors, acquisition and processing flags) |
@@ -74,3 +87,7 @@ SkyMapper DR4: Onken et al. 2024, PASA 41, e061, doi:10.25914/5M47-S621. SkyMapp
 ## Licence and citation
 
 Code: MIT (`LICENSE`). The author's own data products and text: CC BY 4.0 (`LICENSE-data.md`). Values taken from Gaia and SkyMapper keep their providers' terms, which for Gaia is CC BY-NC 3.0 IGO. `aastex702.cls` belongs to the AAS and is under the LaTeX Project Public License. The manuscript is not licensed until publication. Please cite the Research Note once it is published (`CITATION.cff`).
+
+## Use of AI tools
+
+As stated in the manuscript: Claude (Anthropic; Fable 5.2), ChatGPT (OpenAI; GPT-6.2 Astra) and Gemini (Google; Neon) assisted in the data analysis, code, and preparation of the manuscript. The author retains full responsibility for the work.

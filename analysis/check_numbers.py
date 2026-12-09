@@ -1,4 +1,4 @@
-"""Recompute the numbers quoted in the note (main.tex, v5) from the files in data/.
+"""Recompute the numbers quoted in the note (main.tex) from the files in data/.
 
 Usage: python3 analysis/check_numbers.py data
 
@@ -71,8 +71,10 @@ check('comparison stars in the ensemble (file header)',
 check('rms of comparison-ensemble median, %', 100 * c.std(ddof=1), 0.5, 1)
 
 print('\n== The dimming event: Gaia')
-nov17 = (utc.mjd >= 58058) & (utc.mjd < 58088)   # 2017 November
-print(f'         2017 November: {f[nov17].min():.3f}-{f[nov17].max():.3f}   [near baseline]')
+i_jan = np.where(on('2018-01-09'))[0][0]
+check('2018 Jan 9', f[i_jan], 0.975, 3); check('  error', fe[i_jan], 0.011, 3)
+i_apr = np.where(on('2018-04-14'))[0][0]
+check('2018 Apr 14', f[i_apr], 1.07, 2); check('  error', fe[i_apr], 0.06, 2)
 i = np.where(on('2018-05-06'))[0][0]
 check('2018 May 6', f[i], 0.662, 3); check('  error', fe[i], 0.012, 3)
 check('2018 Jun 9', f[on('2018-06-09')][0], 0.86, 2)
